@@ -2,11 +2,13 @@
 
 API Node.js + Express que liga o frontend React ao banco MySQL e garante as permissões de cada perfil.
 
+Publicada no Railway: https://api-production-3516f3a4.up.railway.app
+
 ## Rodando
 
 Precisa de Node 22 (`nvm use 22`) e Docker (ou um MySQL 8 instalado).
 
-1. `docker compose up -d`: sobe o MySQL e, na primeira vez, roda o `database.sql`.
+1. `docker compose up -d`: sobe o MySQL e, na primeira vez, roda o `database.sql`. (Sem o banco criado, a própria API também roda o `database.sql` ao iniciar.)
 2. `cp .env.example .env`
 3. `npm install`
 4. `npm run dev`: API em http://localhost:3001

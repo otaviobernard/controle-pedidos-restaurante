@@ -2,6 +2,8 @@
 
 Aplicação web para registrar e acompanhar os pedidos das mesas de um restaurante.
 
+**Publicada em: https://controle-pedidos-restaurante.vercel.app**
+
 ## Perfis e permissões
 
 | Perfil | O que pode fazer |
@@ -24,15 +26,15 @@ Todo cadastro novo entra como **usuário**. O banco já vem com um administrador
 ## Arquitetura
 
 ```
-React (Frontend)
+React (Frontend, publicado na Vercel)
 ↓  fetch, com o token JWT no cabeçalho
-API Node.js + Express (Backend)
+API Node.js + Express (Backend, publicada no Railway)
 ├── /auth      → cadastro, login e perfil de quem está logado
 ├── /produtos  → cardápio
 ├── /mesas     → mesas do salão
 └── /pedidos   → pedidos e seus itens
 ↓  mysql2
-MySQL
+MySQL (no Railway)
 └── usuarios, perfis, mesas, produtos, pedidos, itens_pedidos
 ```
 
@@ -67,7 +69,7 @@ Backend/
 
 Precisa de Node 22 (`nvm use 22`) e Docker (ou um MySQL 8 instalado).
 
-1. **Banco**, na pasta `Backend`: `docker compose up -d`. Na primeira vez ele já roda o `database.sql`. Com MySQL instalado, rode o `database.sql` no Workbench.
+1. **Banco**, na pasta `Backend`: `docker compose up -d`. Na primeira vez ele já roda o `database.sql`. Com um MySQL instalado, ajuste o `.env`: na primeira vez, a própria API cria o banco rodando o `database.sql`.
 2. **API**, na pasta `Backend`: `cp .env.example .env`, `npm install` e `npm run dev` (http://localhost:3001).
 3. **Frontend**, na pasta `Frontend`: `npm install` e `npm run dev` (http://localhost:5173).
 
@@ -75,6 +77,14 @@ Com a API rodando, `npm test` na pasta `Backend` confere as permissões direto n
 
 Para zerar o banco: `docker compose down -v` e depois `docker compose up -d`.
 
-## Deploy
+## Publicação
 
-O frontend pode ir para a Vercel (o `vercel.json` faz o React Router funcionar ao recarregar a página). Publicado, ele só funciona se a API e o MySQL também estiverem online: aponte a variável `VITE_API_URL` para o endereço da API.
+| Parte | Onde | Endereço |
+| --- | --- | --- |
+| Frontend | Vercel | https://controle-pedidos-restaurante.vercel.app |
+| API | Railway | https://api-production-3516f3a4.up.railway.app |
+| MySQL | Railway | rede interna, só a API acessa |
+
+- Na Vercel, a variável `VITE_API_URL` diz ao frontend o endereço da API. O `vercel.json` faz o React Router funcionar ao recarregar a página.
+- No Railway, a API lê o endereço e a senha do banco das variáveis `DB_*` e assina os tokens com `JWT_SECRET`.
+- Num servidor novo, sem o banco, a API roda o `database.sql` ao iniciar e cria as tabelas e os dados iniciais.
