@@ -1,0 +1,18 @@
+# MySQL local para a API. Na primeira vez que sobe, roda o database.sql sozinho.
+name: restaurante
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    # mesmo fuso do computador, para a hora dos pedidos sair certa
+    command: --default-time-zone=-03:00
+    ports:
+      - "127.0.0.1:3306:3306" # só este computador acessa o banco
+    volumes:
+      - ./database.sql:/docker-entrypoint-initdb.d/database.sql
+      - dados:/var/lib/mysql
+
+volumes:
+  dados:
