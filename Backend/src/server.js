@@ -1,5 +1,6 @@
 import express from 'express'
 import cors from 'cors'
+import { criarBancoSeNaoExistir } from './db.js'
 import { autenticar } from './middlewares/auth.js'
 import authRoutes from './routes/auth.js'
 import mesasRoutes from './routes/mesas.js'
@@ -35,6 +36,8 @@ app.use((erro, req, res, next) => {
   console.error(erro)
   res.status(500).json({ erro: 'Erro no servidor.' })
 })
+
+await criarBancoSeNaoExistir()
 
 const porta = process.env.PORT || 3001
 
